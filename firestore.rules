@@ -9,6 +9,7 @@ service cloud.firestore {
         && request.resource.data.displayName.size() <= 40
         && request.resource.data.text is string
         && request.resource.data.text.size() <= 2000
+        && request.resource.data.createdAt is timestamp
         && (
           !('attachmentUrl' in request.resource.data)
           || (
