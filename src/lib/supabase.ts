@@ -1,1 +1,0 @@
-// Supabase client removed. N-CHAT now uses Firebase.
