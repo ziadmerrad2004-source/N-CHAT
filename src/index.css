@@ -26,7 +26,6 @@ h1 span,.dot{color:#a58cfb}
 .primary-button:disabled,.send-button:disabled{opacity:.5;cursor:not-allowed}
 .auth-foot{display:flex;align-items:center;justify-content:center;gap:7px;color:#777e91;font-size:11px;margin:24px 0 0}
 .form-error,.inline-error{color:#ff929b;font-size:12px}
-.form-notice{color:#9de2bd;font-size:12px}
 .setup-card h2{font-size:19px;margin-top:32px}
 .setup-card p{font-size:13px;line-height:1.8;color:#a5a9b9}
 code{color:#c7b9ff;background:#242039;padding:2px 5px;border-radius:4px}
@@ -78,4 +77,9 @@ code{color:#c7b9ff;background:#242039;padding:2px 5px;border-radius:4px}
 .send-button{width:36px;height:36px;flex-shrink:0;border:0;border-radius:10px;background:#8068df;color:white;display:grid;place-items:center}
 .composer-hint{text-align:center;color:#656b7e;font-size:9px;margin:10px 0 18px}
 .inline-error{margin:8px 34px 0}
+.attach-button{width:36px;height:36px;flex-shrink:0;border:1px solid #302b46;background:#1b1929;color:#bbaafa;border-radius:10px;display:grid;place-items:center}
+.attach-button:disabled{opacity:.45;cursor:wait}
+.attachment-link{display:block;margin-top:7px;color:#c6b7ff;text-decoration:none}
+.attachment-image{display:block;max-width:min(280px,100%);max-height:230px;object-fit:cover;border-radius:10px;border:1px solid #38334e}
+.attachment-file{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;background:#211d37;border:1px solid #383052;border-radius:9px;font-size:12px}
 @media(max-width:700px){.auth-card,.setup-card{padding:30px 23px}.chat-layout{grid-template-columns:1fr}.room-panel{display:none}.topbar{padding:0 16px}.topbar-right{gap:9px}.online-label{font-size:8px}.conversation{height:calc(100vh - 72px)}.conversation-heading{padding:22px 18px}.message-list{padding:20px 16px}.composer{margin:0 12px}.message{max-width:95%}.user-chip{max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
