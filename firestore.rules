@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /messages/{messageId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 40
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 2000
+        && (
+          !('attachmentUrl' in request.resource.data)
+          || (
+            request.resource.data.attachmentUrl is string
+            && request.resource.data.attachmentName is string
+          )
+        )
+        && request.resource.data.keys().hasOnly([
+          'userId', 'displayName', 'text', 'createdAt',
+          'attachmentUrl', 'attachmentName'
+        ]);
+      allow update, delete: if false;
+    }
+  }
+}
