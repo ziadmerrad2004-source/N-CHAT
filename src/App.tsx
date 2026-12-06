@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { ArrowUp, LogOut, MessageCircle, Radio, ShieldCheck } from "lucide-react";
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
