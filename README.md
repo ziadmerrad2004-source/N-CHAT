@@ -1,42 +1,47 @@
 # N-CHAT
 
-A real-time single-room chat built with React, TypeScript, Vite and Supabase.
+A real-time chat application built with React, TypeScript, Vite and Firebase.
 
 ## Features
-- Email/password sign-up and sign-in through Supabase Auth
-- Shared real-time message room using Supabase Realtime
-- Row Level Security: only authenticated users can read and send messages
+- Email/password account creation and sign-in with Firebase Authentication
+- Live shared chat room powered by Cloud Firestore
+- Message history and real-time updates
+- File and image attachments stored in Firebase Storage
+- Firestore and Storage security rules
 - Responsive dark interface
 - Netlify deployment configuration
 
-## 1. Supabase setup
-1. Create or open your Supabase project.
-2. Open **SQL Editor**.
-3. Run the complete script in `supabase/schema.sql`.
-4. In **Authentication → Providers → Email**, make sure Email is enabled.
-5. For a quick first test, you may disable email confirmation in the Email provider settings. For production, keep confirmation enabled and configure SMTP.
-6. In **Project Settings → API**, copy the Project URL and the publishable key (or legacy anon key).
+## Firebase setup (one-time)
+1. Open https://console.firebase.google.com/ and create a Firebase project.
+2. In **Build → Authentication → Get started → Sign-in method**, enable **Email/Password**.
+3. In **Build → Firestore Database**, create a database. Choose a region close to your users.
+4. In **Build → Storage**, get started and create the default bucket.
+5. Open **Project settings → General → Your apps**. Add a Web app and copy its Firebase configuration.
+6. Add the six configuration values from that Web app to your deployment environment variables (see below).
+7. In **Firestore → Rules**, publish the rules from `firestore.rules`.
+8. In **Storage → Rules**, publish the rules from `storage.rules`.
 
-## 2. Local development
+## Local development
 ```bash
 npm install
 cp .env.example .env
 npm run dev
 ```
-Fill `.env` with your Supabase values. On Windows, you can copy `.env.example` to `.env` manually.
+On Windows, copy `.env.example` to `.env` manually, then fill in the six Firebase Web App values.
 
-## 3. Netlify deployment
-1. Import this GitHub repository into Netlify.
-2. Set build command to `npm run build` and publish directory to `dist` (also defined in `netlify.toml`).
+## Netlify deployment
+1. Connect this GitHub repository to Netlify.
+2. Build command: `npm run build`; publish directory: `dist`.
 3. Add these environment variables in Netlify:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-4. Trigger a new deploy after saving the variables.
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN`
+   - `VITE_FIREBASE_PROJECT_ID`
+   - `VITE_FIREBASE_STORAGE_BUCKET`
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+   - `VITE_FIREBASE_APP_ID`
+4. Trigger a new deploy after saving them.
 
-Use the Supabase **publishable key** or legacy **anon key** for the browser variable. Never use `service_role` or a secret key in a `VITE_` variable or frontend code.
+Firebase Web configuration values are intended for client apps. Security is enforced by Firebase Authentication, Firestore Rules and Storage Rules. Never put service-account private keys in frontend code or variables prefixed with `VITE_`.
 
-## 4. Authentication URL configuration
-In Supabase **Authentication → URL Configuration**, set your deployed Netlify URL as the Site URL and add it to Redirect URLs. Replace the example with your actual Netlify domain.
-
-## Notes
-This first release is a single shared room. Direct messages, file uploads, typing indicators, and user profiles are not included yet.
+## Current release
+This release includes one shared `#general` room, email/password accounts, live messages and file/image attachments. Direct-message conversations, read receipts and typing indicators are not implemented yet.
